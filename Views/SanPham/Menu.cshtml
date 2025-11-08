@@ -1,0 +1,128 @@
+﻿@model Dictionary<string, List<HTQuanLyQuanCaPhe.Models.SanPham>>
+
+@{
+    ViewData["Title"] = "Thực đơn Hermosa Café";
+    Layout = "~/Views/Shared/_LayoutKhachHang.cshtml";
+}
+
+<div class="container py-4">
+    <h2 class="text-center mb-5 text-uppercase">☕ Thực đơn Hermosa Café ☕</h2>
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Message"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @foreach (var danhMuc in Model)
+    {
+        <h3 class="mb-3 border-bottom pb-2 danh-muc-title">@danhMuc.Key</h3>
+
+        
+        <div class="row mb-5">
+            @foreach (var sp in danhMuc.Value)
+            {
+                <div class="col-md-3 mb-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <img src="@Url.Content("~/Images/" + (string.IsNullOrEmpty(sp.Anh) ? "SanPham.png" : sp.Anh))"
+                             alt="@sp.TenSp"  />
+
+
+
+
+                        <div class="card-body text-center">
+                            <h5 class="card-title text-dark">@sp.TenSp</h5>
+                            <p class="text-muted small">@sp.MoTa</p>
+                            <p class="fw-bold text-danger">@sp.Gia.ToString("N0") đ</p>
+                            <a asp-controller="GioHang" asp-action="ThemVaoGio" asp-route-id="@sp.MaSp"
+                               class="btn btn-outline-success w-100 add-to-cart" data-id="@sp.MaSp">
+                                <i class="bi bi-cart-plus"></i> Thêm vào giỏ
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+<style>
+    .card {
+        border-radius: 15px;
+        transition: all 0.3s ease;
+        overflow: hidden;
+    }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+    .card-img-top {
+        transition: transform 0.4s ease;
+        border-radius: 15px 15px 0 0;
+    }
+
+    .card:hover .card-img-top {
+        transform: scale(1.08);
+    }
+
+    .card-title {
+        font-weight: 600;
+        transition: color 0.3s;
+    }
+
+    .card:hover .card-title {
+        color: #BF2C2C;
+    }
+
+    .btn-outline-success {
+        border: 2px solid #F29C50;
+        color: #BF2C2C;
+        font-weight: 600;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+    }
+
+        .btn-outline-success:hover {
+            background-color: #F29C50;
+            color: #fff;
+            border-color: #F29C50;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+    .danh-muc-title {
+        color: #BF2C2C;
+        border-color: #D92B04;
+    }
+
+
+</style>
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            $(".add-to-cart").click(function(e) {
+                e.preventDefault();
+                var spId = $(this).data("id");
+
+                $.ajax({
+                    url: '/GioHang/ThemVaoGioAjax',
+                    type: 'GET', 
+                    data: { id: spId },
+                    success: function (response) {
+                        $("#mini-cart-container").html(response);
+
+                        alert("Đã thêm sản phẩm vào giỏ!");
+                    },
+                    error: function () {
+                        alert("Có lỗi xảy ra, vui lòng thử lại.");
+                    }
+                });
+            });
+        });
+    </script>
+}
+

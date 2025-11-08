@@ -1,0 +1,85 @@
+﻿@model HTQuanLyQuanCaPhe.Models.NhanVien
+
+@{
+    ViewData["Title"] = "Xóa nhân viên";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="content-body">
+    <div class="card shadow-sm p-4 rounded-4 bg-white" style="max-width: 600px; margin: 0 auto;">
+        <h3 class="text-center text-danger mb-3">❌ Xóa nhân viên</h3>
+        <p class="text-center text-muted">Bạn có chắc chắn muốn xóa nhân viên này không?</p>
+
+        <h4 class="text-center text-primary">@Model.HoTen</h4>
+
+        <dl class="row mt-4">
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.MaNv)</dt>
+            <dd class="col-sm-8">@Html.DisplayFor(m => m.MaNv)</dd>
+
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.Sdt)</dt>
+            <dd class="col-sm-8">@Html.DisplayFor(m => m.Sdt)</dd>
+
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.Email)</dt>
+            <dd class="col-sm-8">@Html.DisplayFor(m => m.Email)</dd>
+
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.SoCccd)</dt>
+            <dd class="col-sm-8">@Html.DisplayFor(m => m.SoCccd)</dd>
+
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.SoTknh)</dt>
+            <dd class="col-sm-8">@Html.DisplayFor(m => m.SoTknh)</dd>
+
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.TaiKhoanNh)</dt>
+            <dd class="col-sm-8">@Html.DisplayFor(m => m.TaiKhoanNh)</dd>
+
+            <dt class="col-sm-4">Tên đăng nhập</dt>
+            <dd class="col-sm-8">@Model.MaTkNavigation?.TenDangNhap</dd>
+
+            <dt class="col-sm-4">Vai trò</dt>
+            <dd class="col-sm-8">
+                @if (Model.MaTkNavigation?.VaiTro == "QL")
+                {
+                    <span class="badge bg-danger">Quản lý</span>
+                }
+                else if (Model.MaTkNavigation?.VaiTro == "NV")
+                {
+                    <span class="badge bg-success">Nhân viên</span>
+                }
+                else
+                {
+                    @Model.MaTkNavigation?.VaiTro
+                }
+            </dd>
+        </dl>
+
+
+        <form asp-action="Delete" method="post" class="text-center mt-4">
+            <input type="hidden" asp-for="MaNv" />
+            <button type="submit" class="btn btn-danger px-4 me-2">Xóa</button>
+            <a asp-action="Index" class="btn btn-secondary px-3">Hủy</a>
+        </form>
+    </div>
+
+    <style>
+        .content-body {
+            min-height: 75vh;
+        }
+
+        dl dt {
+            font-weight: 600;
+            color: #555;
+        }
+
+        dl dd {
+            color: #333;
+        }
+
+        .card {
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+            .card:hover {
+                box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+            }
+    </style>
+</div>

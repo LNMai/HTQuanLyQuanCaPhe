@@ -1,0 +1,29 @@
+﻿@model HTQuanLyQuanCaPhe.Models.DanhMucSp
+
+@{
+    ViewData["Title"] = "Xóa danh mục";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="content-body">
+    <div class="card shadow-sm p-4 rounded-4 bg-white" style="max-width: 600px; margin: 0 auto;">
+        <h3 class="text-center text-danger mb-3">❌ Xóa danh mục</h3>
+        <p class="text-center">Bạn có chắc chắn muốn xóa danh mục này không?</p>
+
+        <h4 class="text-center">@Model.TenDm</h4>
+
+        <dl class="row mt-3">
+            <dt class="col-sm-3">Mã danh mục</dt>
+            <dd class="col-sm-9">@Model.MaDm</dd>
+
+            <dt class="col-sm-3">Mô tả</dt>
+            <dd class="col-sm-9">@Model.MoTa</dd>
+        </dl>
+
+        <form asp-action="Delete" method="post" class="text-center mt-4">
+            <input type="hidden" asp-for="MaDm" />
+            <button type="submit" class="btn btn-danger px-4 me-2">Xóa</button>
+            <a asp-action="Index" class="btn btn-secondary px-3">Hủy</a>
+        </form>
+    </div>
+</div>

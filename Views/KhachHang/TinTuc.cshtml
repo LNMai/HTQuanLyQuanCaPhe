@@ -1,0 +1,129 @@
+﻿@{
+    ViewData["Title"] = "Tin tức & Sự kiện - Hermosa Café";
+    Layout = "~/Views/Shared/_LayoutKhachHang.cshtml";
+}
+
+<section class="py-5" style="background-color:#FBE8E7;">
+    <div class="container">
+        <h2 class="fw-bold mb-5 text-center" style="color:#2F2F2F;">📰 Tin Tức & Sự Kiện</h2>
+
+        <div class="row">
+            <div class="col-lg-8">
+                <div id="news-list" class="row g-4">
+                </div>
+
+                <nav class="mt-5">
+                    <ul id="pagination" class="pagination justify-content-center">
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="col-lg-4 mt-4 mt-lg-0">
+                <div class="p-4 rounded-4 shadow-sm sidebar" style="background-color:white;">
+                    <h5 class="fw-bold mb-3" style="color:#F08080;">Bài viết nổi bật</h5>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2">
+                            <a href="#" class="sidebar-link">🎁 Ưu đãi tháng 11: Mua 2 tặng 1</a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="#" class="sidebar-link">☕ Khám phá cà phê cold brew mới</a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="#" class="sidebar-link">🌿 Hermosa đồng hành “Xanh hơn mỗi ngày”</a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="#" class="sidebar-link">🎨 Câu chuyện đằng sau thiết kế Hermosa Cup</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        const newsData = [
+            { title: "Thưởng thức Camella Latte – Trải nghiệm vị mới lạ", desc: "Hermosa ra mắt món mới hấp dẫn với hương thơm dịu nhẹ và vị ngọt thanh.", img: '@Url.Content("~/Images/TinTuc1.png")', date: "12/10/2025", tag: "☕ Hermosa Cafe" },
+            { title: "Ra mắt combo mùa lễ hội “Hương vị sẻ chia”", desc: "Hòa mình vào không khí lễ hội với combo đồ uống đậm chất Giáng Sinh.", img: '@Url.Content("~/Images/TinTuc2.png")', date: "05/10/2025", tag: "🎄 Hermosa Cafe" },
+            { title: "Workshop pha chế cà phê cùng chuyên gia", desc: "Cơ hội trải nghiệm pha chế và khám phá bí mật hương vị cà phê nguyên chất.", img: '@Url.Content("~/Images/TinTuc3.png")', date: "28/09/2025", tag: "🎓 Hermosa Workshop" },
+            { title: "Lịch hoạt động Tết 2025 tại Hermosa", desc: "Thông báo thời gian phục vụ và ưu đãi đầu năm dành cho khách hàng thân thiết.", img: '@Url.Content("~/Images/TinTuc4.png")', date: "10/01/2025", tag: "🧧 Hermosa Cafe" },
+        
+        ];
+
+        const pageSize = 2;
+        let currentPage = 1;
+
+        function renderNews(page){
+            currentPage = page;
+            const start = (page-1)*pageSize;
+            const end = start + pageSize;
+            const newsToShow = newsData.slice(start,end);
+
+            const newsList = document.getElementById("news-list");
+            newsList.innerHTML = "";
+
+            newsToShow.forEach(item => {
+                newsList.innerHTML += `
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm h-100 rounded-4 news-card">
+                        <img src="${item.img}" class="card-img-top rounded-top-4" alt="${item.title}">
+                        <div class="card-body">
+                            <h5 class="fw-bold" style="color:#2F2F2F;">${item.title}</h5>
+                            <p class="text-secondary small">${item.desc}</p>
+                            <a href="#" class="btn btn-sm rounded-pill px-3" style="background-color:#F08080;color:white;">Xem thêm</a>
+                        </div>
+                        <div class="card-footer bg-transparent small text-muted">
+                            📅 ${item.date} | ${item.tag}
+                        </div>
+                    </div>
+                </div>
+                `;
+            });
+
+            renderPagination();
+        }
+
+        function renderPagination(){
+            const totalPages = Math.ceil(newsData.length / pageSize);
+            const pagination = document.getElementById("pagination");
+            pagination.innerHTML = "";
+
+            for(let i=1; i<=totalPages; i++){
+                const activeClass = (i===currentPage) ? "active" : "";
+                pagination.innerHTML += `<li class="page-item ${activeClass}"><a class="page-link" href="javascript:void(0);" onclick="renderNews(${i})">${i}</a></li>`;
+            }
+        }
+
+        renderNews(1);
+    </script>
+}
+
+<style>
+    .news-card:hover {
+        transform: translateY(-6px) scale(1.02);
+        transition: 0.3s ease;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .page-link {
+        color: #F08080;
+        border: none;
+    }
+
+    .page-item.active .page-link {
+        background-color: #F08080;
+        border-color: #F08080;
+        color: #fff;
+    }
+
+    .page-link:hover {
+        color: #d45757;
+    }
+
+    .sidebar-link:hover {
+        color: #F08080;
+        text-decoration: underline;
+        transition: 0.3s ease;
+    }
+</style>

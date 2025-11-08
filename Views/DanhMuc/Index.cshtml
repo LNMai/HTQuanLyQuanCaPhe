@@ -1,0 +1,55 @@
+﻿@model IEnumerable<HTQuanLyQuanCaPhe.Models.DanhMucSp>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+@{
+    ViewData["Title"] = "Quản lý danh mục sản phẩm";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="text-danger">📦 Danh sách danh mục sản phẩm</h3>
+    <a class="btn btn-primary" asp-action="Create">+ Thêm danh mục</a>
+</div>
+
+<div class="card p-3 shadow-sm rounded-4 bg-white">
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th >@Html.DisplayNameFor(model => model.First().MaDm)</th>
+                <th>@Html.DisplayNameFor(model => model.First().TenDm)</th>
+                <th>@Html.DisplayNameFor(model => model.First().MoTa)</th>
+                <th class="text-center" style="width: 180px;">Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="4" class="text-center text-muted">Chưa có danh mục nào.</td>
+                </tr>
+            }
+            else
+            {
+                foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.MaDm</td>
+                        <td>@item.TenDm</td>
+                        <td>@item.MoTa</td>
+                        <td class="text-center">
+                            <div class="btn-group d-flex justify-content-center" style="gap: 6px;">
+                                <a asp-action="Edit" asp-route-id="@item.MaDm"
+                                   class="btn btn-sm btn-outline-warning" title="Chỉnh sửa">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@item.MaDm"
+                                   class="btn btn-sm btn-outline-danger" title="Xóa sản phẩm">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>

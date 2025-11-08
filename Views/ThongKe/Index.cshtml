@@ -1,0 +1,15 @@
+﻿@{
+    ViewData["Title"] = "Trang chủ";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="text-center mt-5">
+    <h2>📈 Thống kê</h2>
+    <p class="text-muted">Chọn loại thống kê bạn muốn xem</p>
+
+    <div class="mt-4">
+        <a href="@Url.Action("DoanhThu", "ThongKe")" class="btn btn-success btn-lg m-2">💰 Xem doanh thu</a>
+        <a href="@Url.Action("DonHang", "ThongKe")" class="btn btn-primary btn-lg m-2">🧾 Xem số lượng đơn hàng</a>
+        <a href="@Url.Action("MonBanChay", "ThongKe")" class="btn btn-primary btn-lg m-2">🏆 Xem món bán chạy</a>
+    </div>
+</div>

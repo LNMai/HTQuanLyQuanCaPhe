@@ -1,0 +1,34 @@
+﻿@model HTQuanLyQuanCaPhe.Models.SanPham
+
+@{
+    ViewData["Title"] = "Chi tiết sản phẩm";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="content-body">
+    <div class="card shadow-sm p-4 rounded-4 bg-white" style="max-width: 500px; margin: 30px auto;">
+        @if (!string.IsNullOrEmpty(Model.Anh))
+        {
+            <div class="text-center mb-3">
+                <img class="rounded shadow-sm" src="@Url.Content("~/Images/" + Model.Anh)" alt="Ảnh sản phẩm" style="max-width: 100%; height: auto;" />
+            </div>
+        }
+
+        <div class="mb-2">
+            <h4 class="text-danger fw-semibold">@Model.TenSp</h4>
+        </div>
+
+        <div class="mb-2">
+            <p class="mb-1"><strong>@Html.DisplayNameFor(m => m.Gia):</strong> @Model.Gia.ToString("N0") VNĐ</p>
+            <p class="mb-1"><strong>@Html.DisplayNameFor(m => m.MaDm):</strong> @Model.MaDmNavigation?.TenDm</p>
+            @if (!string.IsNullOrEmpty(Model.MoTa))
+            {
+                <p class="mb-1"><strong>@Html.DisplayNameFor(m => m.MoTa):</strong> @Html.DisplayFor(m => m.MoTa)</p>
+            }
+        </div>
+
+        <div class="text-center mt-3">
+            <a asp-action="Index" class="btn btn-outline-secondary px-4">Quay lại</a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,86 @@
+﻿@model IEnumerable<HTQuanLyQuanCaPhe.Models.SanPham>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+<table class="table table-hover align-middle">
+    <thead class="table-light">
+        <tr>
+            <th>@Html.DisplayNameFor(m => m.First().MaSp)</th>
+            <th>@Html.DisplayNameFor(m => m.First().TenSp)</th>
+            <th>@Html.DisplayNameFor(m => m.First().Gia)</th>
+            <th>@Html.DisplayNameFor(m => m.First().MaDm)</th>
+            <th>@Html.DisplayNameFor(m => m.First().Anh)</th>
+            <th class="text-center">Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!Model.Any())
+        {
+            <tr>
+                <td colspan="6" class="text-center text-muted">Chưa có sản phẩm nào.</td>
+            </tr>
+        }
+        else
+        {
+            foreach (var sp in Model)
+            {
+                <tr>
+                    <td>@sp.MaSp</td>
+                    <td>@sp.TenSp</td>
+                    <td>@sp.Gia.ToString("N0") đ</td>
+                    <td>@sp.MaDmNavigation?.TenDm</td>
+                    <td>
+                        @if (!string.IsNullOrEmpty(sp.Anh))
+                        {
+                            <img src="~/Images/@sp.Anh" alt="Ảnh sản phẩm" width="90" height="70" style="object-fit: cover; border-radius: 8px;" />
+                        }
+                        else
+                        {
+                            <span class="text-muted fst-italic">Không có ảnh</span>
+                        }
+                    </td>
+
+                    <td class="text-center">
+                        <div class="btn-group d-flex justify-content-center" style="gap: 6px;">
+                            <a asp-action="Details" asp-route-id="@sp.MaSp"
+                               class="btn btn-sm btn-outline-info" title="Xem chi tiết">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                            <a asp-action="Edit" asp-route-id="@sp.MaSp"
+                               class="btn btn-sm btn-outline-warning" title="Chỉnh sửa">
+                                <i class="bi bi-pencil-square"></i>
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@sp.MaSp"
+                               class="btn btn-sm btn-outline-danger" title="Xóa sản phẩm">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </div>
+
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
+<style>
+    .pagination {
+        justify-content: center;
+    }
+    .page-item:first-child .page-link,
+    .page-item:last-child .page-link {
+        border-radius: 0 !important;
+    }
+</style>
+
+@if (ViewBag.TotalPages > 1)
+{
+    <div class="pagination mt-3 text-center">
+        @for (int i = 1; i <= ViewBag.TotalPages; i++)
+        {
+            <button class="btn btn-sm btn-outline-primary page-btn @(ViewBag.CurrentPage == i ? "active" : "")"
+                    data-page="@i">
+                @i
+            </button>
+        }
+    </div>
+}

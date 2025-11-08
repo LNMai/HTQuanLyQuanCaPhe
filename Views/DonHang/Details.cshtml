@@ -1,0 +1,59 @@
+﻿@model HTQuanLyQuanCaPhe.Models.HoaDon
+@{
+    ViewData["Title"] = "Chi tiết hóa đơn";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="text-danger">Chi tiết hóa đơn: @Model.SoHd</h3>
+</div>
+
+<div class="card p-3 shadow-sm rounded-4 bg-white mb-3">
+    <p>
+        <strong>@Html.DisplayNameFor(m => m.MaNvNavigation.HoTen):</strong>
+        @Html.DisplayFor(m => m.MaNvNavigation.HoTen)
+    </p>
+
+    <p>
+        <strong>@Html.DisplayNameFor(m => m.NgayBan):</strong>
+        @Html.DisplayFor(m => m.NgayBan)
+    </p>
+
+    <p>
+        <strong>@Html.DisplayNameFor(m => m.DiaChiNhan):</strong>
+        @Html.DisplayFor(m => m.DiaChiNhan)
+    </p>
+
+    <p>
+        <strong>@Html.DisplayNameFor(m => m.TongTien):</strong>
+        @Html.DisplayFor(m => m.TongTien)
+    </p>
+</div>
+
+
+<div class="card p-3 shadow-sm rounded-4 bg-white">
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Sản phẩm</th>
+                <th>Số lượng</th>
+                <th>Thành tiền</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var ct in Model.ChiTietHds)
+            {
+                <tr>
+                    <td>@ct.MaSpNavigation.TenSp</td>
+                    <td>@ct.SoLuong</td>
+                    <td>@(ct.ThanhTien.HasValue? ct.ThanhTien.Value.ToString("N0") + " đ" : "")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="text-center">
+        <a asp-action="Index" class="btn btn-secondary btn-sm">Quay lại</a>
+    </div>
+
+</div>

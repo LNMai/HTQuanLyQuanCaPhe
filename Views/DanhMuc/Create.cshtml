@@ -1,0 +1,50 @@
+﻿@model HTQuanLyQuanCaPhe.Models.DanhMucSp
+@{
+    ViewData["Title"] = "Thêm danh mục sản phẩm";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+
+<div class="card shadow-sm p-4 rounded-4 bg-white" style="max-width: 600px; margin: 0 auto;">
+    <h3 class="text-center text-danger mb-3">➕ Thêm danh mục mới</h3>
+
+    <form asp-action="Create" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+
+        <div class="mb-3">
+            <label asp-for="TenDm" class="form-label fw-semibold"></label>
+            <input asp-for="TenDm" class="form-control" placeholder="Nhập tên danh mục..." />
+            <span asp-validation-for="TenDm" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="MoTa" class="form-label fw-semibold"></label>
+            <textarea asp-for="MoTa" class="form-control" rows="3" placeholder="Mô tả ngắn..."></textarea>
+            <span asp-validation-for="MoTa" class="text-danger"></span>
+        </div>
+
+        <script src="https://cdn.tiny.cloud/1/g5t56k425zmtb2vi2dv9ef51hae2cukrdoyuqvg8mkyskebr/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+        <script>
+            tinymce.init({
+                selector: 'textarea#MoTa',
+                plugins: 'lists link image table code',
+                toolbar: 'undo redo | bold italic underline | bullist numlist | link image | code',
+                menubar: false,
+                height: 300
+            });
+        </script>
+
+
+        <div class="text-center">
+            <button type="submit" class="btn btn-danger px-4 me-2">Lưu</button>
+            <a asp-action="Index" class="btn btn-outline-secondary px-3">Quay lại</a>
+        </div>
+    </form>
+
+</div>
+
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

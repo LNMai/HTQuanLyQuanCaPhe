@@ -1,0 +1,81 @@
+﻿@model HTQuanLyQuanCaPhe.Models.NhanVien
+@{
+    Layout = "~/Views/Shared/_LayoutStaff.cshtml";
+    ViewData["Title"] = "Sửa thông tin cá nhân";
+    ViewData["ActivePage"] = "ThongTinCaNhan";
+}
+
+<h2 class="text-center mb-4 text-danger">✏️ Sửa thông tin cá nhân</h2>
+
+<div class="card shadow p-4" style="max-width: 650px; margin: 0 auto; border-radius: 20px;">
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Error</div>
+    }
+
+    <form asp-action="SuaThongTinCaNhan" method="post">
+        <input type="hidden" name="maNv" value="@Model.MaNv" />
+
+        <h5 class="mb-3">👤 Thông tin cá nhân</h5>
+        <div class="mb-3">
+            <label class="form-label">Họ tên</label>
+            <input type="text" name="hoTen" value="@Model.HoTen" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Số điện thoại</label>
+            <input type="text" name="sdt" value="@Model.Sdt" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" name="email" value="@Model.Email" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Số CCCD</label>
+            <input type="text" name="soCccd" value="@Model.SoCccd" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Số tài khoản ngân hàng</label>
+            <input type="text" name="soTknh" value="@Model.SoTknh" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Tên ngân hàng</label>
+            <input type="text" name="taiKhoanNh" value="@Model.TaiKhoanNh" class="form-control" />
+        </div>
+
+        <hr />
+        <h5 class="mb-3">🔐 Thông tin tài khoản</h5>
+
+        <div class="mb-3">
+            <label class="form-label">Tên đăng nhập</label>
+            <input type="text" name="tenDangNhap" value="@Model.MaTkNavigation?.TenDangNhap" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Mật khẩu hiện tại</label>
+            <input type="password" name="matKhauCu" class="form-control" placeholder="Nhập nếu muốn đổi mật khẩu" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Mật khẩu mới</label>
+            <input type="password" name="matKhauMoi" class="form-control" placeholder="Nhập nếu muốn đổi mật khẩu" />
+        </div>
+
+        <div class="d-flex justify-content-between mt-4">
+            <a asp-controller="Staff" asp-action="ThongTinCaNhan" class="btn btn-outline-secondary">
+                ← Quay lại
+            </a>
+            <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
+        </div>
+    </form>
+</div>

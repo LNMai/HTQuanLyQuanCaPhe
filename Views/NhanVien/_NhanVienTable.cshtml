@@ -1,0 +1,77 @@
+﻿@model IEnumerable<HTQuanLyQuanCaPhe.Models.NhanVien>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+<table class="table table-hover align-middle">
+    <thead class="table-light">
+        <tr class="table-primary text-center align-middle">
+            <th>@Html.DisplayNameFor(model => model.First().MaNv)</th>
+            <th>@Html.DisplayNameFor(model => model.First().HoTen)</th>
+            <th>@Html.DisplayNameFor(model => model.First().Sdt)</th>
+            <th>@Html.DisplayNameFor(model => model.First().MaTkNavigation.VaiTro)</th>
+            <th class="text-center">Thao tác</th>
+        </tr>
+
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            foreach (var nv in Model)
+            {
+                <tr>
+                    <td>@nv.MaNv</td>
+                    <td>@nv.HoTen</td>
+                    <td>@nv.Sdt</td>
+                    <td>@(nv.MaTkNavigation?.VaiTro ?? "—")</td>
+                    <td class="text-center">
+                        <div class="d-flex justify-content-center" style="gap: 6px;">
+                            <a asp-action="Details" asp-route-id="@nv.MaNv"
+                               class="btn btn-sm btn-outline-info" title="Xem chi tiết">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                            <a asp-action="Edit" asp-route-id="@nv.MaNv"
+                               class="btn btn-sm btn-outline-warning" title="Chỉnh sửa">
+                                <i class="bi bi-pencil-square"></i>
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@nv.MaNv"
+                               class="btn btn-sm btn-outline-danger" title="Xóa">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="5" class="text-center text-muted fst-italic">
+                    Không có dữ liệu nhân viên.
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<style>
+    .pagination {
+        justify-content: center;
+    }
+
+    .page-item:first-child .page-link,
+    .page-item:last-child .page-link {
+        border-radius: 0 !important;
+    }
+</style>
+
+@if (ViewBag.TotalPages > 1)
+{
+    <div class="pagination mt-3 text-center">
+        @for (int i = 1; i <= ViewBag.TotalPages; i++)
+        {
+            <button class="btn btn-sm btn-outline-primary page-btn @(ViewBag.CurrentPage == i ? "active" : "")"
+                    data-page="@i">
+                @i
+            </button>
+        }
+    </div>
+}

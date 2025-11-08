@@ -1,0 +1,95 @@
+﻿@model HTQuanLyQuanCaPhe.Models.NhanVien
+
+@{
+    ViewData["Title"] = "Chi tiết nhân viên";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="content-body">
+    <div class="card shadow-sm p-4 rounded-4 bg-white" style="max-width: 600px; margin: 40px auto;">
+        <div class="text-center mb-3">
+            <h3 class="text-primary fw-semibold mb-1">👤 @Html.DisplayFor(m => m.HoTen)</h3>
+            <p class="text-muted mb-0">@Html.DisplayNameFor(m => m.MaNv): @Html.DisplayFor(m => m.MaNv)</p>
+        </div>
+
+        <hr />
+
+        <div class="mb-2 px-2">
+            <p class="mb-2">
+                <strong>@Html.DisplayNameFor(m => m.Email):</strong>
+                @(string.IsNullOrEmpty(Model.Email) ? "Chưa cập nhật" : Model.Email)
+            </p>
+            <p class="mb-2">
+                <strong>@Html.DisplayNameFor(m => m.Sdt):</strong>
+                @(string.IsNullOrEmpty(Model.Sdt) ? "Chưa cập nhật" : Model.Sdt)
+            </p>
+            <p class="mb-2">
+                <strong>@Html.DisplayNameFor(m => m.SoCccd):</strong>
+                @(string.IsNullOrEmpty(Model.SoCccd) ? "Chưa cập nhật" : Model.SoCccd)
+            </p>
+            <p class="mb-2">
+                <strong>@Html.DisplayNameFor(m => m.SoTknh):</strong>
+                @(string.IsNullOrEmpty(Model.SoTknh) ? "Chưa cập nhật" : Model.SoTknh)
+            </p>
+            <p class="mb-2">
+                <strong>@Html.DisplayNameFor(m => m.TaiKhoanNh):</strong>
+                @(string.IsNullOrEmpty(Model.TaiKhoanNh) ? "Chưa cập nhật" : Model.TaiKhoanNh)
+            </p>
+
+            <p class="mb-2">
+                <strong>Tên đăng nhập:</strong>
+                @(Model.MaTkNavigation?.TenDangNhap ?? "Chưa liên kết tài khoản")
+            </p>
+
+            <p class="mb-2">
+                <strong>Vai trò:</strong>
+                @if (Model.MaTkNavigation?.VaiTro == "QL")
+                {
+                    <span class="badge bg-danger">Quản lý</span>
+                }
+                else if (Model.MaTkNavigation?.VaiTro == "NV")
+                {
+                    <span class="badge bg-success">Nhân viên</span>
+                }
+                else
+                {
+                    <span class="text-muted">Chưa xác định</span>
+                }
+            </p>
+        </div>
+
+
+
+        <div class="text-center mt-4">
+            <a asp-action="Index" class="btn btn-outline-secondary px-4 py-2 rounded-pill shadow-sm">
+                ← Quay lại
+            </a>
+        </div>
+    </div>
+
+    <style>
+        .content-body {
+            min-height: 75vh;
+        }
+
+        .card {
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+            .card:hover {
+                box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+            }
+
+        p {
+            font-size: 15px;
+            color: #333;
+        }
+
+        .badge {
+            font-size: 13px;
+            padding: 6px 10px;
+            border-radius: 12px;
+        }
+    </style>
+</div>

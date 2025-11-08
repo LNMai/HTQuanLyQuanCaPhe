@@ -1,0 +1,66 @@
+﻿@model HTQuanLyQuanCaPhe.Models.SanPham
+
+@{
+    ViewData["Title"] = "Chỉnh sửa sản phẩm";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="content-body">
+    <div class="card shadow-sm p-4 rounded-4 bg-white" style="max-width: 700px; margin: 0 auto;">
+        <h3 class="text-center text-danger mb-3">✏️ Cập nhật sản phẩm</h3>
+
+        <form asp-action="Edit" asp-controller="SanPham" method="post" enctype="multipart/form-data">
+            <input type="hidden" asp-for="MaSp" />
+
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+
+            <div class="mb-3">
+                <label asp-for="TenSp" class="form-label fw-semibold"></label>
+                <input asp-for="TenSp" class="form-control" />
+                <span asp-validation-for="TenSp" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Gia" class="form-label fw-semibold"></label>
+                <input asp-for="Gia" class="form-control" />
+                <span asp-validation-for="Gia" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="MaDm" class="form-label fw-semibold"></label>
+                <select asp-for="MaDm" class="form-select" asp-items="ViewBag.AllDanhMucSp">
+                    <option value="">-- Chọn danh mục --</option>
+                </select>
+                <span asp-validation-for="MaDm" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="MoTa" class="form-label fw-semibold"></label>
+                <textarea asp-for="MoTa" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="MoTa" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="AnhFile" class="form-label fw-semibold"></label><br />
+                @if (!string.IsNullOrEmpty(Model.Anh))
+                {
+                    <div class="mb-2 text-center">
+                        <img src="~/Images/@Model.Anh" alt="Ảnh sản phẩm" width="150" class="rounded shadow-sm" />
+                    </div>
+                }
+                <input asp-for="AnhFile" type="file" class="form-control" />
+                <span asp-validation-for="AnhFile" class="text-danger"></span>
+            </div>
+
+
+            <div class="text-center">
+                <button type="submit" class="btn btn-danger px-4 me-2">Lưu thay đổi</button>
+                <a asp-action="Index" class="btn btn-outline-secondary px-3">Quay lại</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

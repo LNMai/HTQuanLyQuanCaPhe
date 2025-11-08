@@ -1,0 +1,109 @@
+﻿@model HTQuanLyQuanCaPhe.Models.NhanVien
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@{
+    ViewData["Title"] = "Chỉnh sửa thông tin nhân viên";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="content-body">
+    <div class="card shadow-sm p-4 rounded-4 bg-white mx-auto" style="max-width: 700px;">
+        <h3 class="text-center text-primary mb-4">✏️ Chỉnh sửa thông tin nhân viên</h3>
+
+        <form asp-action="Edit" method="post">
+            <input type="hidden" asp-for="MaNv" />
+
+            <div class="mb-3">
+                <label asp-for="HoTen" class="form-label fw-semibold">Họ tên</label>
+                <input asp-for="HoTen" class="form-control" placeholder="Nhập họ tên nhân viên" />
+                <span asp-validation-for="HoTen" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label fw-semibold">Email</label>
+                <input asp-for="Email" class="form-control" placeholder="Nhập email" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Sdt" class="form-label fw-semibold">Số điện thoại</label>
+                <input asp-for="Sdt" class="form-control" placeholder="Nhập số điện thoại" />
+                <span asp-validation-for="Sdt" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="SoCccd" class="form-label fw-semibold">Số CCCD</label>
+                <input asp-for="SoCccd" class="form-control" placeholder="Nhập số CCCD" />
+                <span asp-validation-for="SoCccd" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="SoTknh" class="form-label fw-semibold">Số tài khoản ngân hàng</label>
+                <input asp-for="SoTknh" class="form-control" placeholder="Nhập số tài khoản ngân hàng" />
+                <span asp-validation-for="SoTknh" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="TaiKhoanNh" class="form-label fw-semibold">Ngân hàng</label>
+                <input asp-for="TaiKhoanNh" class="form-control" placeholder="Nhập tên ngân hàng" />
+                <span asp-validation-for="TaiKhoanNh" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Vai trò</label>
+                <select asp-for="MaTk" class="form-select" asp-items="ViewBag.TaiKhoanList">
+                    <option value="">-- Chọn vai trò --</option>
+                </select>
+                <span asp-validation-for="MaTk" class="text-danger"></span>
+            </div>
+
+            <div class="d-flex justify-content-between mt-4">
+                <a asp-action="Index" class="btn btn-outline-secondary px-4 py-2 rounded-pill shadow-sm">
+                    ← Quay lại
+                </a>
+                <button type="submit" class="btn btn-success px-4 py-2 rounded-pill shadow-sm">
+                    💾 Lưu thay đổi
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <style>
+        .content-body {
+            min-height: 75vh;
+        }
+
+        .card {
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+            .card:hover {
+                box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+            }
+
+        input.form-control, select.form-select {
+            border-radius: 12px;
+            padding: 10px 14px;
+        }
+
+        label.form-label {
+            color: #333;
+        }
+
+        button.btn-success {
+            background-color: #28a745;
+            border: none;
+        }
+
+            button.btn-success:hover {
+                background-color: #218838;
+                transform: scale(1.03);
+            }
+
+        .btn-outline-secondary:hover {
+            background-color: #6c757d;
+            color: white;
+        }
+    </style>
+</div>

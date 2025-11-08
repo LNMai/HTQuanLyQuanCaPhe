@@ -1,0 +1,74 @@
+﻿
+@model IEnumerable<HTQuanLyQuanCaPhe.Models.NhanVien>
+
+@{
+    ViewData["Title"] = "Quản lý nhân viên";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="text-danger">👩‍💼 Danh sách nhân viên</h3>
+    <a class="btn btn-primary" asp-action="Create">+ Thêm nhân viên</a>
+</div>
+
+<div class="card p-3 shadow-sm rounded-4 bg-white">
+    <form id="filterForm" class="row g-2 mb-3">
+        <div class="col-md-3">
+            <select name="vaiTro" class="form-select">
+                <option value="">-- Tất cả vai trò --</option>
+                @foreach (var vt in (List<string>)ViewBag.AllVaiTro)
+                {
+                    <option value="@vt" selected="@(vt == (string)ViewBag.SelectedVaiTro)">
+                        @vt
+                    </option>
+                }
+            </select>
+        </div>
+
+        <div class="col-md-5">
+            <input type="text" name="keyword" value="@ViewBag.Keyword"
+                   placeholder="Tìm theo họ tên..." class="form-control" />
+        </div>
+
+        <div class="col-md-2 d-grid">
+            <button type="submit" class="btn btn-outline-primary">🔍 Lọc</button>
+        </div>
+    </form>
+
+    <div id="nhanvien-container">
+        @Html.Partial("_NhanVienTable", Model)
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script>
+        function loadNhanVien(page) {
+            var formData = $("#filterForm").serialize();
+            $.ajax({
+                url: '@Url.Action("LoadTable", "NhanVien")', 
+                type: 'GET',
+                data: formData + "&page=" + page,
+                success: function (response) {
+                    $("#nhanvien-container").html(response);
+                },
+                error: function (xhr, status, error) {
+                    console.error("Lỗi AJAX:", error);
+                    console.error("Chi tiết:", xhr.responseText);
+                    alert("Không thể tải dữ liệu nhân viên!");
+                }
+            });
+        }
+        $("#filterForm").on("submit", function (e) {
+            e.preventDefault();
+            loadNhanVien(1);
+        });
+        $(document).on("click", ".page-btn", function (e) {
+            e.preventDefault();
+            var page = $(this).data("page");
+            loadNhanVien(page);
+        });
+    </script>
+}
+

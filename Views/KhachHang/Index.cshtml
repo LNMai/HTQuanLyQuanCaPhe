@@ -1,0 +1,80 @@
+﻿@{
+    ViewData["Title"] = "Trang chủ - Hermosa Café";
+    Layout = "~/Views/Shared/_LayoutKhachHang.cshtml";
+}
+
+
+
+<!-- Món nổi bật -->
+<section class="container py-5">
+    <h2 class="text-center fw-bold mb-5" style="color:#E63946;">MÓN MỚI NỔI BẬT</h2>
+    <div class="row justify-content-center g-4">
+        <div class="col-md-4 text-center">
+            <div class="card border-0 rounded-4 shadow-sm h-100">
+                <img src="~/Images/SanPham.png" class="card-img-top rounded-top-4" alt="Mocha Caramel">
+                <div class="card-body">
+                    <h5 class="card-title fw-semibold" style="color:#E63946;">PhinDi Hạnh Nhân</h5>
+                    <p class="card-text text-secondary">
+                        Sự kết hợp tinh tế giữa cà phê phin truyền thống và vị hạnh nhân thơm béo.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 text-center">
+            <div class="card border-0 rounded-4 shadow-sm h-100">
+                <img src="~/Images/SanPham.png" class="card-img-top rounded-top-4" alt="Americano Đá">
+                <div class="card-body">
+                    <h5 class="card-title fw-semibold" style="color:#E63946;">Americano Đá</h5>
+                    <p class="card-text text-secondary">
+                        Cà phê nguyên chất, đậm đà nhưng vẫn thanh mát cho ngày mới sảng khoái.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 text-center">
+            <div class="card border-0 rounded-4 shadow-sm h-100">
+                <img src="~/Images/SanPham.png" class="card-img-top rounded-top-4" alt="Mocha Caramel">
+                <div class="card-body">
+                    <h5 class="card-title fw-semibold" style="color:#E63946;">Mocha Caramel</h5>
+                    <p class="card-text text-secondary">
+                        Sự hòa quyện giữa chocolate và caramel – lựa chọn hoàn hảo cho người sành điệu.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center mt-5">
+        <a asp-controller="SanPham" asp-action="Menu" class="btn btn-main btn-lg px-4">Xem thêm thực đơn</a>
+    </div>
+</section>
+
+<!-- Giới thiệu thêm -->
+<section class="py-5 text-center" style="background-color:#FFF5F5;">
+    <div class="container">
+        <h3 class="fw-bold mb-3" style="color:#2B2D42;">Không chỉ là cà phê – Là trải nghiệm Hermosa</h3>
+        <p class="text-secondary mb-4">
+            Chúng tôi mang đến những ly cà phê chất lượng, không gian thân thiện và phong cách phục vụ chuyên nghiệp.
+        </p>
+        <a asp-controller="KhachHang" asp-action="AboutHermosa" class="btn btn-outline-main">Tìm hiểu thêm</a>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        // Hiệu ứng hover nhẹ nhàng cho card
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-5px)';
+                card.style.transition = 'all 0.3s ease';
+                card.style.boxShadow = '0 6px 15px rgba(0,0,0,0.1)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+                card.style.boxShadow = '0 4px 10px rgba(0,0,0,0.05)';
+            });
+        });
+    </script>
+}

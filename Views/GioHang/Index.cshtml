@@ -1,0 +1,59 @@
+﻿@using HTQuanLyQuanCaPhe.Models
+@model GioHang
+
+@{
+    ViewData["Title"] = "Giỏ hàng";
+    Layout = "~/Views/Shared/_LayoutKhachHang.cshtml";
+}
+
+<div class="container py-5">
+    <h2 class="text-center mb-4 fw-bold" style="color:#BF2C2C;">🛒 Giỏ hàng của bạn</h2>
+
+    @if (!Model.Items.Any())
+    {
+        <div class="alert alert-warning text-center fw-bold">
+            Chưa có sản phẩm nào trong giỏ.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-custom">
+                <thead class="table-dark">
+                    <tr>
+                        <th class="text-start">Sản phẩm</th>
+                        <th>Giá</th>
+                        <th>Số lượng</th>
+                        <th>Thành tiền</th>
+                        <th>Hành động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Items)
+                    {
+                        <tr>
+                            <td class="text-start">@item.TenSp</td>
+                            <td>@item.Gia.ToString("N0") đ</td>
+                            <td>
+                                <form asp-action="CapNhatSoLuong" method="post" class="d-flex justify-content-center">
+                                    <input type="hidden" name="MaSp" value="@item.MaSp" />
+                                    <input type="number" name="SoLuong" value="@item.SoLuong" min="1" class="form-control form-control-sm me-2" style="width:70px;" />
+                                    <button type="submit" class="btn btn-main btn-sm">Cập nhật</button>
+                                </form>
+                            </td>
+                            <td class="fw-bold text-danger">@item.ThanhTien.ToString("N0") đ</td>
+                            <td>
+                                <a asp-action="XoaKhoiGio" asp-route-id="@item.MaSp" class="btn btn-danger btn-sm">Xóa</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="text-end mt-4">
+            <h4>Tổng tiền: <span class="fw-bold text-danger">@Model.TongTien().ToString("N0") đ</span></h4>
+            <a asp-action="DatHang" class="btn btn-main btn-lg mt-2">Đặt hàng ngay</a>
+        </div>
+    }
+</div>

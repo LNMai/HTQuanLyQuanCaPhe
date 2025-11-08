@@ -1,0 +1,13 @@
+﻿@model HTQuanLyQuanCaPhe.Models.GioHangViewModel
+
+<div id="mini-cart">
+    <p>🛒 @Model.TongSoLuong sản phẩm</p>
+    <ul class="list-unstyled">
+        @foreach (var item in Model.SanPhams)
+        {
+            <li>@item.TenSp x @item.SoLuong</li>
+        }
+    </ul>
+    <span id="cart-count">@Model.SanPhams.Sum(x => x.SoLuong)</span>
+
+</div>

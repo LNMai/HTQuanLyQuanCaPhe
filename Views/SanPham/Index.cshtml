@@ -1,0 +1,63 @@
+﻿@model IEnumerable<HTQuanLyQuanCaPhe.Models.SanPham>
+
+@{
+    ViewData["Title"] = "Quản lý sản phẩm";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="text-danger">☕ Danh sách sản phẩm</h3>
+    <a class="btn btn-primary" asp-action="Create">+ Thêm sản phẩm</a>
+</div>
+
+<div class="card p-3 shadow-sm rounded-4 bg-white">
+
+    <form id="filterForm" class="row g-2 mb-3">
+        <div class="col-md-4">
+            <select name="maDm" class="form-select" asp-items="ViewBag.AllDanhMuc">
+                <option value="">-- Tất cả danh mục --</option>
+            </select>
+        </div>
+        <div class="col-md-4">
+            <input type="text" name="keyword" value="@ViewBag.Keyword" placeholder="Tìm kiếm sản phẩm..." class="form-control" />
+        </div>
+        <div class="col-md-4 d-grid">
+            <button type="submit" class="btn btn-outline-primary">🔍 Lọc</button>
+        </div>
+    </form>
+
+    <div id="sanpham-container">
+        @Html.Partial("_SanPhamList", Model)
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script>
+        function loadSanPham(page) {
+            var formData = $("#filterForm").serialize();
+            $.ajax({
+                url: '@Url.Action("Index", "SanPham")',
+                type: 'GET',
+                data: formData + "&page=" + page,
+                        success: function (response) {
+            $("#sanpham-container").html(response); 
+        },
+
+                error: function () {
+                    alert("Không thể tải dữ liệu sản phẩm!");
+                }
+            });
+        }
+        $("#filterForm").on("submit", function (e) {
+            e.preventDefault();
+            loadSanPham(1);
+        });
+        $(document).on("click", ".page-btn", function (e) {
+            e.preventDefault();
+            var page = $(this).data("page");
+            loadSanPham(page);
+        });
+    </script>
+}

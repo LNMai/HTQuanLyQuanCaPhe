@@ -1,0 +1,181 @@
+﻿@model HTQuanLyQuanCaPhe.Models.HoaDon
+@{
+    ViewData["Title"] = "Tạo đơn hàng";
+    Layout = "~/Views/Shared/_LayoutStaff.cshtml";
+    var sanPhams = ViewBag.SanPhams as IEnumerable<object>;
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success text-center">@TempData["Success"]</div>
+}
+
+<div class="card shadow-sm rounded-4 p-4 mb-4">
+    <div class="card-header bg-danger text-white text-center rounded-top-4 mb-3">
+        <h4 class="mb-0">☕ Tạo đơn hàng mới</h4>
+    </div>
+
+    <form asp-action="TaoDonHang" method="post">
+        <div class="table-responsive">
+            <table class="table table-bordered text-center align-middle">
+                <thead class="table-danger text-center">
+                    <tr>
+                        <th>Sản phẩm</th>
+                        <th>Giá bán</th>
+                        <th>Số lượng</th>
+                        <th>Thành tiền</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="tblChiTiet"></tbody>
+            </table>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mt-3">
+            <button type="button" class="btn btn-outline-primary fw-semibold" id="btnThem">+ Thêm sản phẩm</button>
+            <h4 class="fw-semibold">Tổng tiền: <span id="tongTien">0 đ</span></h4>
+        </div>
+
+        <div class="text-center mt-4">
+            <button type="submit" class="btn btn-danger btn-lg px-5 fw-semibold">💾 Lưu hóa đơn</button>
+        </div>
+    </form>
+</div>
+
+
+@section Scripts {
+    <script>
+        const spList = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(sanPhams));
+        const tbody = document.getElementById("tblChiTiet");
+        const tongTienEl = document.getElementById("tongTien");
+        const btnThem = document.getElementById("btnThem");
+
+        function themHang() {
+            const idx = tbody.children.length;
+            const row = document.createElement("tr");
+
+            row.innerHTML = `
+                <td>
+                    <select class="form-select sanPham" name="chiTietHds[${idx}].MaSp">
+                        ${spList.map(sp => `<option value="${sp.maSp}" data-gia="${sp.gia}">${sp.tenSp}</option>`).join("")}
+                    </select>
+                </td>
+                <td class="giaBan">${Number(spList[0].gia).toFixed(0)}</td>
+                <td><input type="number" min="1" value="1" class="form-control soLuong" name="chiTietHds[${idx}].SoLuong" /></td>
+                <td class="thanhTienCell">
+                    <span class="thanhTienDisplay">${Number(spList[0].gia).toFixed(0)}</span>
+                    <input type="hidden" class="thanhTienInput" name="chiTietHds[${idx}].ThanhTien" value="${Number(spList[0].gia).toFixed(0)}" />
+                </td>
+                <td><button type="button" class="btn btn-sm btn-outline-danger xoa">X</button></td>
+            `;
+
+            tbody.appendChild(row);
+            capNhatTongTien();
+        }
+
+        themHang();
+
+        btnThem.addEventListener("click", themHang);
+
+        tbody.addEventListener("input", e => {
+            if (e.target.classList.contains("soLuong")) {
+                capNhatThanhTien(e.target.closest("tr"));
+            }
+        });
+
+        tbody.addEventListener("change", e => {
+            if (e.target.classList.contains("sanPham")) {
+                const row = e.target.closest("tr");
+                const gia = parseFloat(e.target.selectedOptions[0].dataset.gia) || 0;
+                row.querySelector(".giaBan").textContent = gia.toFixed(0);
+                capNhatThanhTien(row);
+            }
+        });
+
+        tbody.addEventListener("click", e => {
+            if (e.target.classList.contains("xoa") && confirm("Bạn có chắc muốn xóa sản phẩm này không?")) {
+                e.target.closest("tr").remove();
+                reindexRows();
+                capNhatTongTien();
+            }
+        });
+
+        function capNhatThanhTien(row) {
+            const sel = row.querySelector(".sanPham");
+            const gia = parseFloat(sel.selectedOptions[0].dataset.gia) || 0;
+            const sl = parseInt(row.querySelector(".soLuong").value) || 0;
+            const thanh = gia * sl;
+
+            row.querySelector(".thanhTienDisplay").textContent = thanh.toFixed(0);
+            row.querySelector(".thanhTienInput").value = thanh.toFixed(0);
+            row.querySelector(".giaBan").textContent = gia.toFixed(0);
+
+            capNhatTongTien();
+        }
+
+        function capNhatTongTien() {
+            let tong = 0;
+            document.querySelectorAll(".thanhTienDisplay").forEach(span => {
+                tong += parseFloat(span.textContent.replace(/[.,\s]/g, '')) || 0;
+            });
+            tongTienEl.textContent = tong.toLocaleString('vi-VN') + ' đ';
+        }
+
+        function reindexRows() {
+            Array.from(tbody.children).forEach((row, i) => {
+                row.querySelector(".sanPham").name = `chiTietHds[${i}].MaSp`;
+                row.querySelector(".soLuong").name = `chiTietHds[${i}].SoLuong`;
+                row.querySelector(".thanhTienInput").name = `chiTietHds[${i}].ThanhTien`;
+            });
+        }
+    </script>
+}
+<style>
+    .table th, .table td {
+        vertical-align: middle;
+        text-align: center;
+    }
+
+    .table tbody tr:hover {
+        background-color: #fff0f0;
+        transition: background 0.3s;
+    }
+
+    #btnThem {
+        border-radius: 50px;
+    }
+
+    .xoa {
+        border-radius: 50%;
+        padding: 0.25rem 0.5rem;
+    }
+
+    .soLuong {
+        max-width: 80px;
+        margin: 0 auto;
+    }
+
+    .card {
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    #tongTien {
+        color: #d63384;
+        font-weight: 600;
+        font-size: 1.25rem;
+    }
+
+    .table-danger {
+        background-color: #ffc9c9 !important;
+    }
+
+    @@media (max-width: 768px) {
+        .table-responsive
+
+    {
+        overflow-x: auto;
+    }
+
+    }
+</style>
+

@@ -1,0 +1,78 @@
+﻿@model HTQuanLyQuanCaPhe.Models.ViewModels.DatHangViewModel
+
+@{
+    ViewData["Title"] = "Xác nhận đặt hàng";
+    Layout = "~/Views/Shared/_LayoutKhachHang.cshtml";
+}
+
+<div class="container py-5">
+    <h2 class="text-center fw-bold mb-4" style="color:#BF2C2C;">📋 Xác nhận đơn hàng</h2>
+
+    <h4 class="fw-bold mb-3" style="color:#BF2C2C;">👤 Thông tin khách hàng</h4>
+    <form asp-controller="GioHang" asp-action="DatHangConfirmed" method="post" class="card p-4 shadow-lg border-0 rounded-4">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+
+        
+
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label asp-for="HoTen" class="form-label fw-bold"></label>
+                <input asp-for="HoTen" class="form-control form-control-lg" placeholder="Nhập họ tên của bạn" />
+                <span asp-validation-for="HoTen" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="SDT" class="form-label fw-bold"></label>
+                <input asp-for="SDT" class="form-control form-control-lg" placeholder="VD: 0901234567" />
+                <span asp-validation-for="SDT" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="DiaChiNhan" class="form-label fw-bold"></label>
+            <input asp-for="DiaChiNhan" class="form-control form-control-lg" />
+            <span asp-validation-for="DiaChiNhan" class="text-danger"></span>
+        </div>
+
+        <hr class="my-4" />
+
+        <h4 class="fw-bold mb-3" style="color:#BF2C2C;">🛒 Sản phẩm trong đơn</h4>
+
+        <div class="table-responsive mb-3">
+            <table class="table table-bordered align-middle text-center shadow-sm">
+                <thead class="table-dark">
+                    <tr>
+                        <th class="text-start">Sản phẩm</th>
+                        <th>Giá</th>
+                        <th>Số lượng</th>
+                        <th>Thành tiền</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Items)
+                    {
+                        <tr>
+                            <td class="text-start">@item.TenSp</td>
+                            <td>@item.Gia.ToString("N0") đ</td>
+                            <td>@item.SoLuong</td>
+                            <td class="text-end fw-bold text-danger">@item.ThanhTien.ToString("N0") đ</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="text-end mb-4">
+            <h4>
+                Tổng tiền:
+                <span class="fw-bold text-danger">@Model.TongTien().ToString("N0") đ</span>
+            </h4>
+        </div>
+
+        <div class="text-center">
+            <button type="submit" class="btn btn-lg px-5 fw-bold text-white" style="background-color:#BF2C2C;">
+                ✅ Xác nhận đặt hàng
+            </button>
+        </div>
+    </form>
+</div>

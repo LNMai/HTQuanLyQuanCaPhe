@@ -1,0 +1,83 @@
+﻿@model IEnumerable<dynamic>
+@{
+    ViewData["Title"] = "Món bán chạy";
+    Layout = "~/Views/Shared/_LayoutThongKe.cshtml";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">🏆 Thống kê món bán chạy & bán ít nhất</h2>
+
+    <form method="get" asp-action="MonBanChay">
+        <div class="row g-2 align-items-center">
+            <div class="col-auto"><label class="col-form-label">Từ ngày:</label></div>
+            <div class="col-auto"><input type="date" class="form-control" name="startDate" value="@ViewBag.FromDate" /></div>
+            <div class="col-auto"><label class="col-form-label">Đến ngày:</label></div>
+            <div class="col-auto"><input type="date" class="form-control" name="endDate" value="@ViewBag.ToDate" /></div>
+            <div class="col-auto"><button type="submit" class="btn btn-primary">📅 Xem</button></div>
+        </div>
+    </form>
+
+    <div class="row text-center mt-4">
+        <div class="col-md-6">
+            <div class="card border-success shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title text-success">🥇 Món bán chạy nhất</h5>
+                    <p class="card-text fs-5"><b>@ViewBag.MonBanChay</b></p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card border-danger shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title text-danger">🥈 Món bán ít nhất</h5>
+                    <p class="card-text fs-5"><b>@ViewBag.MonBanIt</b></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h4 class="mt-5">📊 Bảng thống kê chi tiết</h4>
+    <table class="table table-striped mt-3">
+        <thead class="table-dark">
+            <tr>
+                <th>Tên món</th>
+                <th>Số lượng bán</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.TenSp</td>
+                    <td>@item.SoLuong</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <canvas id="chartMonBan" height="100"></canvas>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const ctx = document.getElementById('chartMonBan').getContext('2d');
+        const labels = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.Select(x => x.TenSp)));
+        const data = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.Select(x => x.SoLuong)));
+
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Số lượng bán',
+                    data: data,
+                    backgroundColor: 'rgba(75, 192, 192, 0.5)',
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: { scales: { y: { beginAtZero: true } } }
+        });
+    </script>
+}

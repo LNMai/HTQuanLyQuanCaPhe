@@ -1,0 +1,75 @@
+﻿@model IEnumerable<HTQuanLyQuanCaPhe.Models.HoaDon>
+@{
+    ViewData["Title"] = "Danh sách hóa đơn";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="text-danger">🧾 Danh sách hóa đơn</h3>
+</div>
+
+<div class="card p-3 shadow-sm rounded-4 bg-white">
+
+    <form id="filterForm" class="row align-items-center g-2 mb-3" method="get">
+        <div class="col-md-2 col-sm-6">
+            <select name="month" class="form-select form-select-sm">
+                <option value="">Tháng</option>
+                @for (int m = 1; m <= 12; m++)
+                {
+                    <option value="@m" @@(ViewBag.CurrentMonth= =m ? "selected" : "" )>@m</option>
+                }
+            </select>
+        </div>
+
+        <div class="col-md-2 col-sm-6">
+            <select name="year" class="form-select form-select-sm">
+                <option value="">Năm</option>
+                @for (int y = 2020; y <= DateTime.Now.Year; y++)
+                {
+                    <option value="@y" @@(ViewBag.CurrentYear= =y ? "selected" : "" )>@y</option>
+                }
+            </select>
+        </div>
+
+        <div class="col-md-4 col-sm-12">
+            <input type="text" name="searchString" value="@ViewBag.SearchString"
+                   class="form-control form-control-sm" placeholder="🔍 Tìm mã / tên nhân viên..." />
+        </div>
+
+        <div class="col-md-2 col-sm-12">
+            <button type="submit" class="btn btn-primary btn-sm w-100">
+                <i class="bi bi-funnel"></i> Lọc
+            </button>
+        </div>
+    </form>
+
+
+    <div id="donhang-container">
+        @await Html.PartialAsync("_DonHangList", Model)
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(function () {
+            $('#filterForm').on('submit', function (e) {
+                e.preventDefault();
+                $.get($(this).attr('action') || window.location.pathname, $(this).serialize(), function (result) {
+                    $('#donhang-container').html(result);
+                });
+            });
+
+            $(document).on('click', '.page-btn', function (e) {
+                e.preventDefault();
+                const url = $(this).attr('href');
+                $.get(url, function (result) {
+                    $('#donhang-container').html(result);
+                    $('html, body').animate({ scrollTop: $('#donhang-container').offset().top - 100 }, 200);
+                });
+            });
+        });
+    </script>
+}

@@ -1,0 +1,37 @@
+﻿@{
+    Layout = "~/Views/Shared/_LayoutStaff.cshtml";
+    ViewData["Title"] = "Trang nhân viên";
+    ViewData["ActivePage"] = "Index";
+
+    var fullName = Context.Session.GetString("FullName") ?? "Nhân viên";
+}
+
+<div class="welcome-box">
+    <h2>Chào mừng @fullName đến với hệ thống làm việc ☕</h2>
+    <p>Hãy chọn một chức năng trong menu bên trái để bắt đầu ca làm việc của bạn.</p>
+</div>
+
+<style>
+    .welcome-box {
+        background: white;
+        padding: 20px 40px;
+        border-radius: 20px;
+        box-shadow: 4px 4px 8px rgba(86, 10, 10, 0.25);
+        text-align: center;
+        max-width: 750px;
+        margin: 40px auto;
+    }
+
+        .welcome-box h2 {
+            color: #b22222;
+            font-weight: 550;
+            font-size: 1.3rem;
+            margin: 12px;
+        }
+
+        .welcome-box p {
+            color: #444;
+            font-size: 0.95rem;
+            margin: 0;
+        }
+</style>

@@ -1,0 +1,73 @@
+﻿@model HTQuanLyQuanCaPhe.Models.NhanVien
+@{
+    Layout = "~/Views/Shared/_LayoutStaff.cshtml";
+    ViewData["Title"] = "Thông tin cá nhân";
+    ViewData["ActivePage"] = "ThongTinCaNhan";
+}
+
+<h2 class="text-center text-danger mb-4">👤 Thông tin cá nhân</h2>
+
+<div class="card shadow-sm rounded-4 p-4" style="max-width: 650px; margin: 0 auto; background-color: #fff;">
+    <!-- Thông tin cơ bản -->
+    <h4 class="mb-3 text-primary">Thông tin nhân viên</h4>
+    <div class="row mb-2">
+        <div class="col-md-6"><b>Mã nhân viên:</b> @Model.MaNv</div>
+        <div class="col-md-6"><b>Họ tên:</b> @Model.HoTen</div>
+    </div>
+    <div class="row mb-2">
+        <div class="col-md-6"><b>Số điện thoại:</b> @Model.Sdt</div>
+        <div class="col-md-6"><b>Email:</b> @Model.Email</div>
+    </div>
+    <div class="row mb-2">
+        <div class="col-md-6"><b>Số CCCD:</b> @Model.SoCccd</div>
+        <div class="col-md-6"><b>Số tài khoản ngân hàng:</b> @Model.SoTknh</div>
+    </div>
+    <div class="row mb-3">
+        <div class="col-md-6"><b>Tên ngân hàng:</b> @Model.TaiKhoanNh</div>
+    </div>
+
+    <hr />
+
+    <!-- Thông tin tài khoản -->
+    <h4 class="mb-3 text-primary">🔐 Thông tin tài khoản</h4>
+    <div class="row mb-2">
+        <div class="col-md-6"><b>Tên đăng nhập:</b> @Model.MaTkNavigation?.TenDangNhap</div>
+        <div class="col-md-6"><b>Vai trò:</b> @Model.MaTkNavigation?.VaiTro</div>
+    </div>
+
+    <div class="mt-4 text-center">
+        <a asp-action="SuaThongTinCaNhan" class="btn btn-warning btn-sm px-4">Sửa thông tin</a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success mt-3 text-center">@TempData["Success"]</div>
+    }
+</div>
+
+<style>
+    h2 {
+        font-weight: 600;
+    }
+
+    h4 {
+        font-weight: 550;
+    }
+
+    .card {
+        transition: all 0.3s ease;
+    }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+    .row div {
+        font-size: 0.95rem;
+    }
+
+    .btn-warning {
+        border-radius: 0.35rem;
+    }
+</style>

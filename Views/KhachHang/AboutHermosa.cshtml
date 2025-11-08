@@ -1,0 +1,151 @@
+﻿@{
+    ViewData["Title"] = "Về Hermosa Cafe";
+    Layout = "~/Views/Shared/_LayoutKhachHang.cshtml";
+}
+
+<!-- Section Giới thiệu -->
+<section class="about-section py-5" style="background-color:#FBE8E7;">
+    <div class="container text-center">
+        <h2 class="fw-bold mb-4" style="color:#2F2F2F;">☕ Hành trình chinh phục phong vị mới</h2>
+        <p class="lead mb-5" style="max-width:800px; margin:auto; color:#2F2F2F;">
+            Hermosa Cafe được tạo nên từ niềm đam mê cà phê rang xay thủ công và tinh thần sáng tạo không ngừng.
+            Chúng tôi tin rằng mỗi tách cà phê đều mang trong mình câu chuyện riêng, được kể bằng hương và vị –
+            để mang đến trải nghiệm trọn vẹn cho từng khách hàng.
+        </p>
+
+        <div class="row justify-content-center mb-5">
+            <div class="col-md-3 mb-3">
+                <h3 class="fw-bold" style="color:#F08080;">2+</h3>
+                <p>Năm hình thành & phát triển</p>
+            </div>
+            <div class="col-md-3 mb-3">
+                <h3 class="fw-bold" style="color:#F08080;">5+</h3>
+                <p>Tỉnh thành trên toàn quốc</p>
+            </div>
+            <div class="col-md-3 mb-3">
+                <h3 class="fw-bold" style="color:#F08080;">30+</h3>
+                <p>Cửa hàng & đối tác tin cậy</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section Cà phê -->
+<section class="py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6 mb-4 mb-md-0">
+                <img src="~/Images/About-coffee.png" alt="Cà phê nguyên chất" class="img-fluid rounded-4 shadow-sm" />
+            </div>
+            <div class="col-md-6">
+                <h3 class="fw-bold mb-3" style="color:#2F2F2F;">Cà Phê – Hương vị chân thật từ đất Việt</h3>
+                <p style="color:#2F2F2F;">
+                    Hermosa Cafe chỉ chọn những hạt cà phê từ vùng đất Tây Nguyên – nơi hội tụ khí hậu, thổ nhưỡng
+                    và tinh thần người trồng cà phê Việt Nam. Chúng tôi rang xay tại chỗ với quy trình chuẩn mực,
+                    giữ trọn hương vị tự nhiên trong từng tách cà phê.
+                </p>
+                <a asp-controller="SanPham" asp-action="Menu" class="btn rounded-pill mt-3 px-4 py-2"
+                   style="background-color:#F08080; color:white;">Xem Menu</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section Trà -->
+<section class="py-5" style="background-color:#FBE8E7;">
+    <div class="container">
+        <div class="row align-items-center flex-md-row-reverse">
+            <div class="col-md-6 mb-4 mb-md-0">
+                <img src="~/Images/About-tea.png" alt="Trà tự nhiên" class="img-fluid rounded-4 shadow-sm" />
+            </div>
+            <div class="col-md-6">
+                <h3 class="fw-bold mb-3" style="color:#2F2F2F;">Trà – Thanh mát, tinh khiết & tự nhiên</h3>
+                <p style="color:#2F2F2F;">
+                    Không chỉ là cà phê, Hermosa Cafe còn mang đến những loại trà được tuyển chọn từ
+                    vùng đồi xanh mát, kết hợp cùng bí quyết pha chế riêng để tạo nên hương vị thanh khiết,
+                    nhẹ nhàng và tinh tế trong từng ngụm đầu tiên.
+                </p>
+                <a asp-controller="SanPham" asp-action="Menu" class="btn rounded-pill mt-3 px-4 py-2"
+                   style="background-color:#F08080; color:white;">Khám phá thêm</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section Sứ mệnh -->
+<section class="py-5 text-center">
+    <div class="container">
+        <h3 class="fw-bold mb-3" style="color:#2F2F2F;">Sứ mệnh của chúng tôi</h3>
+        <p class="lead" style="max-width:800px; margin:auto; color:#2F2F2F;">
+            Hermosa Cafe mong muốn trở thành điểm đến thân thuộc của những ai yêu thích hương vị mộc mạc,
+            gần gũi nhưng tinh tế. Chúng tôi hướng đến việc lan tỏa năng lượng tích cực qua từng tách cà phê,
+            từng nụ cười và từng trải nghiệm khách hàng.
+        </p>
+        <img src="~/Images/About-team.png" alt="Đội ngũ Hermosa"
+             class="img-fluid rounded-4 shadow mt-4" style="max-width:700px;">
+    </div>
+</section>
+
+<!-- Section Kết thúc -->
+<section class="py-5 text-center" style="background-color:#FBE8E7;">
+    <div class="container">
+        <h4 class="fw-bold" style="color:#2F2F2F;">Cùng Hermosa lan tỏa hương vị Việt</h4>
+        <p style="max-width:700px; margin:auto; color:#2F2F2F;">
+            Mỗi ngày là một hành trình mới. Và hành trình đó trở nên ý nghĩa hơn khi có bạn đồng hành.
+            Hãy cùng Hermosa Cafe tận hưởng những phút giây thư giãn và ấm áp bên tách cà phê đậm đà.
+        </p>
+        
+    </div>
+</section>
+
+<style>
+    .about-section img {
+        transition: transform 0.3s ease;
+    }
+
+        .about-section img:hover {
+            transform: scale(1.03);
+        }
+
+    .about-section img,
+    section img {
+        transition: transform 0.4s ease, box-shadow 0.4s ease;
+        cursor: pointer;
+    }
+
+        .about-section img:hover,
+        section img:hover {
+            transform: scale(1.05) translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+    .btn {
+        transition: all 0.3s ease;
+    }
+
+        .btn:hover {
+            background-color: #e06666; 
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+
+    .about-section .col-md-3 {
+        transition: all 0.3s ease;
+        padding: 20px;
+        border-radius: 12px;
+    }
+
+        .about-section .col-md-3:hover {
+            background-color: #ffe2df;
+            transform: translateY(-5px);
+        }
+
+    h2, h3, h4 {
+        letter-spacing: 0.5px;
+    }
+
+    p {
+        line-height: 1.6;
+    }
+
+</style>
